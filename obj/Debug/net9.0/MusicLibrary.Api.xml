@@ -1,0 +1,216 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MusicLibrary.Api</name>
+    </assembly>
+    <members>
+        <member name="T:MusicLibrary.Api.Controllers.AlbumController">
+            <summary>
+            Album management endpoints
+            </summary>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.AlbumController.GetAll">
+            <summary>
+            Get all albums
+            </summary>
+            <returns>List of all albums</returns>
+            <response code="200">Returns the list of albums</response>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.AlbumController.GetById(System.Int32)">
+            <summary>
+            Get album by ID
+            </summary>
+            <param name="id">Album ID</param>
+            <returns>Album details</returns>
+            <response code="200">Returns the album</response>
+            <response code="404">Album not found</response>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.AlbumController.Create(MusicLibrary.Services.Application.Albums.Commands.CreateAlbum.CreateAlbumCommand)">
+            <summary>
+            Create a new album
+            </summary>
+            <remarks>
+            Sample request:
+            
+                POST /api/Album
+                {
+                    "title": "The Dark Side of the Moon",
+                    "genre": "Progressive Rock",
+                    "releaseDate": "1973-03-01",
+                    "artistId": 1
+                }
+            
+            </remarks>
+            <param name="command">Album creation data</param>
+            <returns>Created album with generated ID</returns>
+            <response code="201">Album created successfully</response>
+            <response code="400">Invalid input data</response>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.AlbumController.Update(System.Int32,MusicLibrary.Services.Application.Albums.Commands.UpdateAlbum.UpdateAlbumCommand)">
+            <summary>
+            Update an existing album
+            </summary>
+            <remarks>
+            Sample request:
+            
+                PUT /api/Album/1
+                {
+                    "title": "The Dark Side of the Moon - Remastered",
+                    "genre": "Progressive Rock",
+                    "releaseDate": "1973-03-01",
+                    "artistId": 1
+                }
+            
+            </remarks>
+            <param name="id">Album ID to update</param>
+            <param name="command">Album update data</param>
+            <returns>Updated album</returns>
+            <response code="200">Album updated successfully</response>
+            <response code="400">Invalid input data</response>
+            <response code="404">Album not found</response>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.AlbumController.Delete(System.Int32)">
+            <summary>
+            Delete an album
+            </summary>
+            <param name="id">Album ID to delete</param>
+            <response code="204">Album deleted successfully</response>
+            <response code="404">Album not found</response>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.AlbumController.GetByArtistFullName(System.String)">
+            <summary>
+            Search albums by artist's full name
+            </summary>
+            <param name="artistName">Artist's full name to search for</param>
+            <returns>List of albums by the specified artist</returns>
+            <response code="200">Returns the list of albums by the artist</response>
+            <response code="400">Invalid artist name</response>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.ArtistController.GetAll">
+            <summary>
+            Get all artists
+            </summary>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.ArtistController.GetById(System.Int32)">
+            <summary>
+            Get artist by ID
+            </summary>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.ArtistController.GetArtistsByTrack(System.Int32)">
+            <summary>
+            Get artists by track ID
+            </summary>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.ArtistController.LinkTrackToArtist(System.Int32,System.Int32)">
+            <summary>
+            Create a TrackArtist relationship (for testing/setup)
+            </summary>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.ArtistController.Create(MusicLibrary.Services.Application.Artists.Commands.CreateArtist.CreateArtistCommand)">
+            <summary>
+            Create a new artist
+            </summary>
+            <remarks>
+            Sample request:
+            
+                POST /api/Artist
+                {
+                    "firstName": "Anna",
+                    "lastName": "Ivanova",
+                    "pseudonym": "AI",
+                    "country": "Bulgaria"
+                }
+            
+            </remarks>
+            <param name="command">Artist creation data</param>
+            <returns>Created artist with generated ID</returns>
+            <response code="201">Artist created successfully</response>
+            <response code="400">Invalid input data</response>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.ArtistController.Update(System.Int32,MusicLibrary.Services.Application.Artists.Commands.UpdateArtist.UpdateArtistCommand)">
+            <summary>
+            Update an existing artist
+            </summary>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.ArtistController.Delete(System.Int32)">
+            <summary>
+            Delete an artist
+            </summary>
+        </member>
+        <member name="T:MusicLibrary.Api.Controllers.TrackController">
+            <summary>
+            Track management endpoints
+            </summary>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.TrackController.GetAll">
+            <summary>
+            Get all tracks
+            </summary>
+            <returns>List of all tracks</returns>
+            <response code="200">Returns the list of tracks</response>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.TrackController.GetById(System.Int32)">
+            <summary>
+            Get track by ID
+            </summary>
+            <param name="id">Track ID</param>
+            <returns>Track details</returns>
+            <response code="200">Returns the track</response>
+            <response code="404">Track not found</response>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.TrackController.Create(MusicLibrary.Services.Application.Tracks.Commands.CreateTrack.CreateTrackCommand)">
+            <summary>
+            Create a new track
+            </summary>
+            <remarks>
+            Sample request:
+            
+                POST /api/Track
+                {
+                    "title": "Money",
+                    "duration": "00:06:23",
+                    "durationInSeconds": 383,
+                    "genre": "Progressive Rock",
+                    "albumId": 1
+                }
+            
+            </remarks>
+            <param name="command">Track creation data</param>
+            <returns>Created track with generated ID</returns>
+            <response code="201">Track created successfully</response>
+            <response code="400">Invalid input data</response>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.TrackController.Update(System.Int32,MusicLibrary.Services.Application.Tracks.Commands.UpdateTrack.UpdateTrackCommand)">
+            <summary>
+            Update an existing track
+            </summary>
+            <remarks>
+            Sample request:
+            
+                PUT /api/Track/1
+                {
+                    "title": "Money - Remastered",
+                    "duration": "00:06:23",
+                    "durationInSeconds": 383,
+                    "genre": "Progressive Rock",
+                    "albumId": 1
+                }
+            
+            </remarks>
+            <param name="id">Track ID to update</param>
+            <param name="command">Track update data</param>
+            <returns>Updated track</returns>
+            <response code="200">Track updated successfully</response>
+            <response code="400">Invalid input data</response>
+            <response code="404">Track not found</response>
+        </member>
+        <member name="M:MusicLibrary.Api.Controllers.TrackController.Delete(System.Int32)">
+            <summary>
+            Delete a track
+            </summary>
+            <param name="id">Track ID to delete</param>
+            <response code="204">Track deleted successfully</response>
+            <response code="404">Track not found</response>
+        </member>
+    </members>
+</doc>
